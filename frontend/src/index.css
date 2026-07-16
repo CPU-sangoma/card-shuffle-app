@@ -1,0 +1,203 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color: #f5efe0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* green felt card table */
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #3a7d54 0%, #1f4d33 70%, #163a26 100%);
+  background-attachment: fixed;
+}
+
+.app {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  text-align: center;
+}
+
+header h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.4rem;
+  letter-spacing: 1px;
+  color: #f5d888;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.subtitle {
+  color: #cfe6d6;
+  margin-top: 0.35rem;
+  font-style: italic;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1.6rem 0 0.6rem;
+}
+
+/* gold casino-style buttons */
+button {
+  font-family: Georgia, serif;
+  padding: 0.6rem 1.9rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #1f4d33;
+  background: linear-gradient(#f8e7ad, #e2bb52);
+  border: 2px solid #b8912f;
+  border-radius: 999px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* pulse while a request is in flight (buttons are only disabled during loading) */
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.method {
+  color: #f5d888;
+  margin-bottom: 0.4rem;
+  font-style: italic;
+}
+
+.error {
+  color: #ffb4b4;
+  margin-bottom: 0.4rem;
+}
+
+/* inset felt surface framing the cards */
+.deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+  padding: 1.4rem;
+  background: radial-gradient(ellipse at center, #2f6b47, #234f37);
+  border: 3px solid #b8912f;
+  border-radius: 16px;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45), 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 5 / 7;
+  background: linear-gradient(160deg, #ffffff, #f1f0ea);
+  border: 1px solid #d5d5cf;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+  user-select: none;
+  /* deal-in entrance; "backwards" keeps cards hidden during their stagger delay
+     and hands control back to CSS afterwards so :hover still works */
+  animation: dealIn 0.4s ease backwards;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* hover lift */
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
+/* rank + small suit in opposite corners, classic playing-card layout */
+.corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.corner.top {
+  top: 6px;
+  left: 7px;
+}
+
+.corner.bottom {
+  bottom: 6px;
+  right: 7px;
+  transform: rotate(180deg);
+}
+
+.corner-rank {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.corner-suit {
+  font-size: 0.8rem;
+  margin-top: 1px;
+}
+
+/* large central suit pip */
+.pip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+}
+
+.card.red {
+  color: #c0392b;
+}
+
+.card.black {
+  color: #1a1a2e;
+}
+
+@keyframes dealIn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+  button:disabled {
+    animation: none;
+  }
+}
